@@ -13,13 +13,15 @@ const topics = document.querySelector("#topics");
 const postList = document.querySelector("#post-list");
 const postsTitle = document.querySelector("#posts-title");
 const allButton = document.querySelector("#all-posts");
-const moreButton = document.querySelector("#more-posts");
+const pagination = document.querySelector("#post-pages");
 const dialog = document.querySelector("#post-dialog");
 const pageSize = 5;
+const allowMotion = matchMedia("(prefers-reduced-motion: no-preference)");
 const dateFormat = new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium", timeZone: "Asia/Seoul" });
 let allPosts = [];
 let selectedCategory = "";
-let visibleLimit = pageSize;
+let currentPage = 1;
+let postTransition;
 let loadFailed = false;
 
 function element(tag, className, text) {
@@ -68,15 +70,75 @@ function buildTopics() {
 
 function setCategory(category) {
   selectedCategory = category;
-  visibleLimit = pageSize;
+  currentPage = 1;
   renderPosts();
+  animatePostList();
+}
+
+function animatePostList() {
+  postTransition?.cancel();
+  if (allowMotion.matches) {
+    postTransition = postList.animate(
+      [{ opacity: .45, transform: "translateY(5px)" }, { opacity: 1, transform: "translateY(0)" }],
+      { duration: 185, easing: "ease-out" },
+    );
+  }
+}
+
+function visiblePageNumbers(total) {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  if (currentPage <= 4) return [1, 2, 3, 4, 5, null, total];
+  if (currentPage >= total - 3) return [1, null, total - 4, total - 3, total - 2, total - 1, total];
+  return [1, null, currentPage - 1, currentPage, currentPage + 1, null, total];
+}
+
+function pageButton(text, label, page) {
+  const button = element("button", "page-button", text);
+  button.type = "button";
+  button.setAttribute("aria-label", label);
+  button.setAttribute("aria-controls", "post-list");
+  button.addEventListener("click", () => {
+    if (currentPage === page) return;
+    currentPage = page;
+    renderPosts();
+    animatePostList();
+    postsTitle.focus({ preventScroll: true });
+    if (postsTitle.getBoundingClientRect().top < 24) {
+      postsTitle.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  });
+  return button;
+}
+
+function renderPagination(total) {
+  pagination.replaceChildren();
+  pagination.hidden = total <= 1;
+  if (pagination.hidden) return;
+
+  const previous = pageButton("‹", "이전 페이지", currentPage - 1);
+  previous.disabled = currentPage === 1;
+  const next = pageButton("›", "다음 페이지", currentPage + 1);
+  next.disabled = currentPage === total;
+  pagination.append(previous);
+  for (const page of visiblePageNumbers(total)) {
+    if (page === null) {
+      const gap = element("span", "page-gap", "…");
+      gap.setAttribute("aria-hidden", "true");
+      pagination.append(gap);
+      continue;
+    }
+    const button = pageButton(String(page), `${page} 페이지`, page);
+    if (page === currentPage) button.setAttribute("aria-current", "page");
+    pagination.append(button);
+  }
+  pagination.append(next);
 }
 
 function renderPosts() {
   const posts = selectedCategory ? allPosts.filter((post) => post.category === selectedCategory) : allPosts;
   postsTitle.textContent = selectedCategory ? categoryById.get(selectedCategory).name : "최근 글";
   allButton.hidden = !selectedCategory;
-  moreButton.hidden = posts.length <= visibleLimit;
+  renderPagination(Math.ceil(posts.length / pageSize));
   for (const button of topics.children) {
     button.setAttribute("aria-pressed", String(button.dataset.topic === selectedCategory));
   }
@@ -90,7 +152,8 @@ function renderPosts() {
     return;
   }
   const fragment = document.createDocumentFragment();
-  for (const post of posts.slice(0, visibleLimit)) {
+  const start = (currentPage - 1) * pageSize;
+  for (const post of posts.slice(start, start + pageSize)) {
     const article = element("article", "post-item");
     const heading = element("h3");
     const entry = element(post.page ? "a" : "button", "post-link");
@@ -153,12 +216,6 @@ allButton.addEventListener("click", () => {
   const previous = topics.querySelector(`[data-topic="${selectedCategory}"]`);
   setCategory("");
   previous?.focus();
-});
-moreButton.addEventListener("click", () => {
-  const firstNew = visibleLimit;
-  visibleLimit += pageSize;
-  renderPosts();
-  postList.querySelectorAll(".post-link")[firstNew]?.focus();
 });
 document.querySelector("#close-post").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (event) => {

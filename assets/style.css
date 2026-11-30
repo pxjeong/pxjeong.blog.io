@@ -116,7 +116,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .post-link:hover .post-title { text-decoration: underline; text-underline-offset: 4px; }
 .post-meta { color: var(--muted); font-size: 12px; font-weight: 500; line-height: 1.5; }
 .post-excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--muted); font-size: 13px; font-weight: 400; line-height: 1.6; }
-.more-button { display: block; margin: 14px 0 0 auto; }
+.pagination { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 22px; }
+.page-button, .page-gap { display: grid; place-items: center; min-width: 33px; min-height: 36px; padding: 0 5px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.page-button { border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted); transition: background-color .15s ease, color .15s ease, transform .15s ease; }
+.page-button:hover:not(:disabled):not([aria-current]) { border-color: var(--line); background: #242424; color: var(--ink); }
+.page-button[aria-current] { background: var(--ink); color: var(--paper); font-weight: 700; }
+.page-button:active:not(:disabled) { transform: scale(.94); }
+.page-button:first-child, .page-button:last-child { font-size: 20px; }
+.page-gap { color: var(--muted); }
 
 .timeline .section-heading { padding: 0; border: 0; }
 .timeline-list { display: grid; gap: 26px; }
@@ -211,6 +218,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .aquarium, .archive-layout, .timeline { grid-template-columns: 1fr; gap: 22px; padding: 27px 0; }
   .timeline-group { grid-template-columns: 46px minmax(0, 1fr); gap: 13px; }
   .timeline-year, .timeline-items { font-size: 14px; }
+  .pagination { gap: 3px; }
+  .page-button, .page-gap { min-width: 27px; min-height: 40px; }
   .tank-heading { display: flex; align-items: baseline; justify-content: space-between; }
   .tank-caption { flex-wrap: wrap; gap: 8px 14px; }
   .feed-button { margin-left: auto; }
@@ -224,4 +233,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .seaweed-stalk { animation: none; rotate: var(--lean); }
+  .page-button { transition: none; }
+  .page-button:active:not(:disabled) { transform: none; }
 }
