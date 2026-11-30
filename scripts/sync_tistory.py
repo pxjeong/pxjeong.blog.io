@@ -26,6 +26,7 @@ USER_AGENT = "pxjeong-blog-rss-sync/1.0"
 CATEGORY_OVERRIDES = {
     f"https://{BLOG_HOST}/10": "docs",
     f"https://{BLOG_HOST}/11": "dev",
+    f"https://{BLOG_HOST}/12": "bounty",
 }
 CATEGORY_TERMS = {
     "ctf": ("ctf", "wargame", "war game", "워게임", "드림핵", "pwn", "리버싱"),
