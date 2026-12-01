@@ -28,6 +28,7 @@ CATEGORY_OVERRIDES = {
     f"https://{BLOG_HOST}/11": "dev",
     f"https://{BLOG_HOST}/12": "bounty",
     f"https://{BLOG_HOST}/13": "research",
+    f"https://{BLOG_HOST}/14": "dev",
 }
 CATEGORY_TERMS = {
     "ctf": ("ctf", "wargame", "war game", "워게임", "드림핵", "pwn", "리버싱"),
