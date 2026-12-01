@@ -32,6 +32,11 @@ CLASSES = {
     "p": {"og-title", "og-desc", "og-host"},
     "a": {"btn-toggle-moreless"},
 }
+HTTP_DEMO_CLASSES = {
+    "div": {"px-http-demo", "card", "get", "post", "row", "person", "track", "server"},
+    "p": {"intro", "explain"},
+    "span": {"request", "response"},
+}
 STYLES = {
     "background-color", "border-collapse", "color", "font-family", "font-size",
     "font-style", "font-weight", "height", "list-style-type", "text-align",
@@ -40,6 +45,12 @@ STYLES = {
 
 
 def clean_article(markup, original_url, images=None):
+    classes = CLASSES
+    if original_url == "https://pxjeong.tistory.com/14":
+        classes = CLASSES | {
+            tag: CLASSES.get(tag, set()) | names for tag, names in HTTP_DEMO_CLASSES.items()
+        }
+
     def filter_attribute(tag, name, value):
         if tag == "a" and name == "href" and value.startswith("#"):
             return value
@@ -63,7 +74,7 @@ def clean_article(markup, original_url, images=None):
         tags=TAGS,
         clean_content_tags={"script", "style", "iframe", "object", "svg", "math", "template"},
         attributes=ATTRIBUTES,
-        allowed_classes=CLASSES,
+        allowed_classes=classes,
         filter_style_properties=STYLES,
         attribute_filter=filter_attribute,
         set_tag_attribute_values={"img": {"loading": "lazy"}, "video": {"controls": ""}, "audio": {"controls": ""}},
