@@ -170,7 +170,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .article-content :is(h1, h2) { margin: 38px 0 17px; font-size: 26px; line-height: 1.5; letter-spacing: -.035em; }
 .article-content h3 { margin: 29px 0 13px; font-size: 21px; line-height: 1.5; }
 .article-content :is(h4, h5, h6) { margin: 24px 0 11px; line-height: 1.5; }
-.article-content :is(p, ul, ol, figure, blockquote, pre, .table-scroll, details) { margin: 18px 0; }
+.article-content :is(p, ul, ol, figure, blockquote, pre, table, details) { margin: 18px 0; }
 .article-content > :first-child { margin-top: 0; }
 .article-content :is(ul, ol) { padding-left: 1.55em; }
 .article-content a { color: var(--ink); text-decoration: underline; text-decoration-color: #777; text-underline-offset: 4px; }
@@ -186,10 +186,21 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .article-content pre { overflow-x: auto; padding: 17px 20px; border: 1px solid var(--line); background: #1a1a1a; white-space: pre; word-break: normal; overflow-wrap: normal; }
 .article-content code { padding: .12em .25em; background: #222; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .86em; }
 .article-content pre code { padding: 0; background: transparent; }
-.article-content .table-scroll { max-width: 100%; overflow-x: auto; }
-.article-content table { width: 100% !important; height: auto !important; border-collapse: collapse; font-size: 14px; line-height: 1.65; }
+.article-content table {
+  width: 100% !important;
+  height: auto !important;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
 .article-content :is(tr, th, td) { height: auto !important; }
-.article-content :is(th, td) { width: auto !important; padding: .6em .8em; border: 1px solid #484848; text-align: left; vertical-align: top; overflow-wrap: normal; }
+.article-content :is(col, colgroup, th, td) { width: auto !important; }
+.article-content :is(th, td) { padding: .6em clamp(.4em, 1.4vw, .8em); border: 1px solid #484848; text-align: left; vertical-align: top; }
+.article-content :is(th, td) * { max-width: 100%; }
+.article-content table :is(pre, code) { white-space: pre-wrap; overflow-wrap: anywhere; }
+.article-content table pre { overflow: visible; }
 .article-content thead, .article-content table:not(:has(thead)) > tbody > tr:first-child:has(> td > b) { background: #242424; }
 .article-content .px-http-demo {
   margin: 24px 0;

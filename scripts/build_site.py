@@ -145,30 +145,6 @@ def article_navigation(older, newer):
     return '<nav class="reader-neighbors" aria-label="다른 기록">' + "".join(links) + "</nav>" if links else ""
 
 
-class ScrollableTables(HTMLParser):
-    def __init__(self, markup):
-        super().__init__()
-        self.parts = []
-        self.feed(markup)
-        self.close()
-
-    def handle_starttag(self, tag, attrs):
-        if tag == "table":
-            self.parts.append('<div class="table-scroll" tabindex="0" role="region" aria-label="본문 표">')
-        self.parts.append(self.get_starttag_text())
-
-    def handle_startendtag(self, tag, attrs):
-        self.parts.append(self.get_starttag_text())
-
-    def handle_endtag(self, tag):
-        self.parts.append(f"</{tag}>")
-        if tag == "table":
-            self.parts.append("</div>")
-
-    def handle_data(self, data):
-        self.parts.append(escape(data, quote=False))
-
-
 def render_article(post, images, older, newer):
     title = escape(post["title"])
     url = escape(post["url"], quote=True)
@@ -181,8 +157,6 @@ def render_article(post, images, older, newer):
     body = clean_article(post["html"], post["url"], images) if post.get("html") else (
         f'<p class="plain-article">{escape(fallback)}</p>'
     )
-    if "<table" in body:
-        body = "".join(ScrollableTables(body).parts)
     navigation = article_navigation(older, newer)
     return f"""<!doctype html>
 <html lang="ko">
