@@ -173,7 +173,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .article-content :is(p, ul, ol, figure, blockquote, pre, table, details) { margin: 18px 0; }
 .article-content > :first-child { margin-top: 0; }
 .article-content :is(ul, ol) { padding-left: 1.55em; }
-.article-content a { color: var(--ink); text-decoration: underline; text-decoration-color: #777; text-underline-offset: 4px; }
+.article-content a { color: inherit; text-decoration: underline; text-decoration-color: #777; text-underline-offset: 4px; }
 .article-content a:hover { text-decoration-color: currentColor; }
 .article-content hr { margin: 34px 0; border: 0; border-top: 1px solid var(--line); }
 .article-content blockquote { padding: 2px 18px; border-left: 2px solid #767676; color: #c5c5c5; }
@@ -257,6 +257,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   48%, 100% { right: calc(100% - var(--packet-width)); opacity: 0; }
 }
 .article-content :is(#hp37-route, #hp37-loop, #hp37-log, #hp37-scope) {
+  --article-highlight: #dfe9f4;
   margin: 24px 0;
   padding: clamp(10px, 3vw, 18px);
   border: 1px solid #dfe6ef;
@@ -338,10 +339,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .article-content :is(#hp37-log, #hp37-scope) { border-color: #b9caec; background: #f8faff; }
 :is(#hp37-log, #hp37-scope) summary { cursor: pointer; font-weight: 700; }
+:is(#hp37-log, #hp37-scope) summary:focus-visible { outline-color: currentColor; }
 :is(#hp37-log, #hp37-scope) .answer { margin-top: 12px; }
 :is(#hp37-log, #hp37-scope) .answer p { margin: 8px 0 0; }
 :is(#hp37-log, #hp37-scope)[open] .answer { animation: hp37-answer-open .3s ease-out; }
-#hp37-log .answer > div { padding: 9px; border-radius: 8px; background: #18243a; font: 12px/1.75 ui-monospace, monospace; }
+#hp37-log .answer > div { --article-highlight: #374760; padding: 9px; border-radius: 8px; background: #18243a; font: 12px/1.75 ui-monospace, monospace; }
 @keyframes hp37-answer-open {
   from { opacity: 0; transform: translateY(-5px); }
   to { opacity: 1; transform: translateY(0); }
@@ -352,11 +354,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .article-content .og-title { font-weight: 700; }
 .article-content :is(.og-desc, .og-host) { color: var(--muted); font-size: 13px; }
 .article-content [style*="font-family:"] { font-family: inherit !important; }
-.article-content [style*="color:#000000"], .article-content [style*="color:#161616"],
-.article-content [style*="color:#333333"], .article-content [style*="color:#5a5c76"] { color: inherit !important; }
-.article-content [style*="color:#ee2323"] { color: #ededed !important; text-decoration: underline; }
+/* Imported colors target Tistory's light canvas. The light diagrams have their own palette. */
+.article-content :is([style^="color:" i], [style*=";color:" i]):not(:is(#hp37-route, #hp37-loop, #hp37-log, #hp37-scope) *) {
+  color: inherit !important;
+}
+.article-content [style*="color:#ee2323"] { text-decoration: underline; }
+.article-content [style*="background-color:"] { background-color: var(--article-highlight, #3b3b3b) !important; }
 .article-content [style*="background-color:#ffffff"] { background-color: transparent !important; }
-.article-content [style*="background-color:#f6e199"] { background-color: #3b3b3b !important; color: var(--ink) !important; }
 .article-content .btn-toggle-moreless { display: none; }
 .article-content .plain-article { white-space: pre-wrap; }
 .reader-footer { margin-top: 34px; padding-top: 19px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
