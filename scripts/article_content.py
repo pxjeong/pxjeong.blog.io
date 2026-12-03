@@ -32,10 +32,15 @@ CLASSES = {
     "p": {"og-title", "og-desc", "og-host"},
     "a": {"btn-toggle-moreless"},
 }
-HTTP_DEMO_CLASSES = {
-    "div": {"px-http-demo", "card", "get", "post", "row", "person", "track", "server"},
-    "p": {"intro", "explain"},
-    "span": {"request", "response"},
+ARTICLE_DEMO_CLASSES = {
+    "https://pxjeong.tistory.com/14": {
+        "div": {"px-http-demo", "card", "get", "post", "row", "person", "track", "server"},
+        "p": {"intro", "explain"},
+        "span": {"request", "response"},
+    },
+    "https://pxjeong.tistory.com/19": {
+        "div": {"track", "agent", "path", "target", "active", "decoy", "steps", "step", "answer"},
+    },
 }
 STYLES = {
     "background-color", "border-collapse", "color", "font-family", "font-size",
@@ -45,11 +50,10 @@ STYLES = {
 
 
 def clean_article(markup, original_url, images=None):
-    classes = CLASSES
-    if original_url == "https://pxjeong.tistory.com/14":
-        classes = CLASSES | {
-            tag: CLASSES.get(tag, set()) | names for tag, names in HTTP_DEMO_CLASSES.items()
-        }
+    classes = CLASSES | {
+        tag: CLASSES.get(tag, set()) | names
+        for tag, names in ARTICLE_DEMO_CLASSES.get(original_url, {}).items()
+    }
 
     def filter_attribute(tag, name, value):
         if tag == "a" and name == "href" and value.startswith("#"):

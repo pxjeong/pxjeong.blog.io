@@ -256,6 +256,96 @@ button, a { -webkit-tap-highlight-color: transparent; }
   44% { right: calc(100% - var(--packet-width)); opacity: 1; }
   48%, 100% { right: calc(100% - var(--packet-width)); opacity: 0; }
 }
+.article-content :is(#hp37-route, #hp37-loop, #hp37-log, #hp37-scope) {
+  margin: 24px 0;
+  padding: clamp(10px, 3vw, 18px);
+  border: 1px solid #dfe6ef;
+  border-radius: 12px;
+  background: #fff;
+  color: #283a55;
+}
+:is(#hp37-route, #hp37-loop) > div:first-child { margin-bottom: 14px; }
+:is(#hp37-route, #hp37-loop) > div:last-child { margin-top: 14px; }
+#hp37-route .track {
+  display: grid;
+  grid-template-columns: clamp(53px, 15vw, 80px) minmax(20px, 1fr) minmax(104px, 1.2fr);
+  grid-template-rows: repeat(2, minmax(60px, auto));
+  align-items: center;
+  gap: 8px;
+}
+#hp37-route .agent {
+  grid-row: 1 / 3;
+  padding: 10px 3px;
+  border-radius: 9px;
+  background: #eaf0ff;
+  color: #3154b4;
+  text-align: center;
+  font-weight: 700;
+}
+#hp37-route .path { position: relative; height: 2px; background: #d8e0ec; }
+#hp37-route .path.active { background: #a5dcd2; }
+#hp37-route .path.active::after {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #0b9b86;
+  content: "";
+  animation: hp37-route-move 4.5s infinite;
+}
+#hp37-route .target { padding: 8px 9px; border: 1px solid #dce4ef; border-radius: 9px; background: #fafcff; font-weight: 700; }
+#hp37-route .decoy { border-color: #8cd6c8; background: #f1fbf8; animation: hp37-route-glow 4.5s infinite; }
+#hp37-route small { display: block; color: #56647b; font-size: 12px; font-weight: 400; }
+@keyframes hp37-route-move {
+  0%, 15% { left: 0; opacity: 0; }
+  25% { opacity: 1; }
+  70%, 80% { left: calc(100% - 10px); opacity: 1; }
+  100% { left: calc(100% - 10px); opacity: 0; }
+}
+@keyframes hp37-route-glow {
+  0%, 55%, 100% { box-shadow: none; }
+  70%, 82% { box-shadow: 0 0 0 5px #0b9b8629; }
+}
+#hp37-loop .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+#hp37-loop .step {
+  position: relative;
+  padding: 12px 4px;
+  border: 1px solid #dfe6ef;
+  border-radius: 9px;
+  background: #f9fbfe;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  animation: hp37-loop-light 6s infinite;
+}
+#hp37-loop .step:nth-child(2) { animation-delay: 2s; }
+#hp37-loop .step:nth-child(3) { animation-delay: 4s; }
+#hp37-loop .step:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  right: -13px;
+  z-index: 1;
+  transform: translateY(-50%);
+  color: #516ba6;
+  content: "→";
+}
+@keyframes hp37-loop-light {
+  0%, 6%, 33%, 100% { background: #f9fbfe; border-color: #dfe6ef; }
+  10%, 26% { background: #eaf0ff; border-color: #83a0e5; }
+}
+.article-content :is(#hp37-log, #hp37-scope) { border-color: #b9caec; background: #f8faff; }
+:is(#hp37-log, #hp37-scope) summary { cursor: pointer; font-weight: 700; }
+:is(#hp37-log, #hp37-scope) .answer { margin-top: 12px; }
+:is(#hp37-log, #hp37-scope) .answer p { margin: 8px 0 0; }
+:is(#hp37-log, #hp37-scope)[open] .answer { animation: hp37-answer-open .3s ease-out; }
+#hp37-log .answer > div { padding: 9px; border-radius: 8px; background: #18243a; font: 12px/1.75 ui-monospace, monospace; }
+@keyframes hp37-answer-open {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .article-content figure:has(.og-text) { border: 1px solid var(--line); }
 .article-content figure:has(.og-text) > a { display: block; padding: 12px 16px; text-decoration: none; }
 .article-content .og-text p { margin: 0; }
@@ -304,4 +394,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .page-button { transition: none; }
   .page-button:active:not(:disabled) { transform: none; }
   .px-http-demo :is(.request, .response) { animation: none; opacity: 1; }
+  #hp37-route .path.active::after, #hp37-route .decoy, #hp37-loop .step,
+  :is(#hp37-log, #hp37-scope)[open] .answer { animation: none; }
+  #hp37-route .path.active::after { left: calc(100% - 10px); }
 }
